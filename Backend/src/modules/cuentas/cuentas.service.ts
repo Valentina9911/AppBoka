@@ -409,7 +409,7 @@ export class CuentasService {
       }
 
       await client.query('UPDATE cuenta_items SET cuenta_id = $1, updated_at = NOW() WHERE cuenta_id = $2', [cuentaIdDestino, cuentaIdOrigen]);
-      await client.query(`UPDATE cuentas SET estado = 'anulada', notas = 'Unida con la cuenta ${cuentaIdDestino}', updated_at = NOW() WHERE id = $1`, [cuentaIdOrigen]);
+      await client.query(`UPDATE cuentas SET estado = 'cancelada', notas = 'Unida con la cuenta ${cuentaIdDestino}', updated_at = NOW() WHERE id = $1`, [cuentaIdOrigen]);
       await client.query('UPDATE mesas SET estado = $1 WHERE id = $2', ['disponible', origen.rows[0].mesa_id]);
 
       await client.query('COMMIT');
