@@ -11,6 +11,7 @@ import { EmpleadosView } from './pages/Empleados/EmpleadosView';
 import { ClientesView } from './pages/Clientes/ClientesView';
 import { ConfiguracionView } from './pages/Admin/ConfiguracionView';
 import { CocinaView } from './pages/Cocina/CocinaView';
+import { HistorialVentasView } from './pages/ventas/HistorialVentasView';
 
 function App() {
   const isAuthenticated = useAuthStore(state => state.isAuthenticated);
@@ -32,6 +33,7 @@ function App() {
           <Route path="/clientes" element={<ClientesView />} />
           <Route path="/configuracion" element={<ConfiguracionView />} />
           <Route path="/cocina" element={<CocinaView />} />
+          <Route path="/historial-ventas" element={<HistorialVentasView />} />
           <Route path="/pos" element={<Navigate to="/caja" replace />} />
           <Route path="*" element={<Navigate to="/inicio" replace />} />
         </Route>
