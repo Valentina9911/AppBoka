@@ -60,7 +60,7 @@ export const MainLayout = () => {
       label: 'Pantalla Cocina',
       icon: <ChefHat size={24} />,
       path: '/cocina',
-      roles: ['admin', 'cocina'] // Puedes crear un rol 'cocina' en tu BD luego
+      roles: ['admin', 'cocina', 'Cocina', 'cocina:ver']
     },
     {
       label: 'Roles y Permisos',
