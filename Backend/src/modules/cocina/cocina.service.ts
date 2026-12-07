@@ -24,7 +24,7 @@ export class CocinaService {
       -- (Nota: Si en tu tabla productos la columna se llama diferente, ajusta "p.categoria_id")
       LEFT JOIN categorias cat ON p.categoria_id = cat.id 
       
-      WHERE ci.estado IN ('pendiente', 'en_preparacion', 'cancelado')
+      WHERE ci.estado IN ('pendiente', 'preparando', 'cancelado')
         AND c.estado = 'abierta'
         -- REGLA DE ENRUTAMIENTO: Si es null (no tiene categoría) o es true, va a cocina. Si es false, se ignora.
         AND COALESCE(cat.enviar_cocina, true) = true
@@ -58,6 +58,11 @@ export class CocinaService {
   }
 
   static async actualizarEstadoItem(itemId: string, nuevoEstado: string) {
+    const estadosValidos = ['pendiente', 'preparando', 'listo', 'entregado', 'cancelado'];
+    if (!estadosValidos.includes(nuevoEstado)) {
+      throw new AppError(`Estado inválido. Use: ${estadosValidos.join(', ')}`, 400);
+    }
+
     const resultado = await query(
       `UPDATE cuenta_items SET estado = $1, updated_at = NOW() WHERE id = $2 RETURNING *`,
       [nuevoEstado, itemId]
