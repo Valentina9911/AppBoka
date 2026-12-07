@@ -11,6 +11,7 @@ import ventasRoutes from './modules/ventas/ventas.routes';
 import productosRoutes from './modules/productos/productos.routes';
 import usuariosRoutes from './modules/usuarios/usuarios.routes';
 import cajaRoutes from './modules/caja/caja.routes';
+import reportesRoutes from './modules/reportes/reportes.routes';
 import configuracionRoutes from './modules/configuracion/configuracion.routes';
 import cocinaRoutes from './modules/cocina/cocina.routes'; // Añade esto arriba
 import categoriasRoutes from './modules/categorias/categorias.routes';
@@ -39,6 +40,7 @@ apiRouter.use('/ventas', ventasRoutes);
 apiRouter.use('/productos', productosRoutes);
 apiRouter.use('/usuarios', usuariosRoutes);
 apiRouter.use('/caja', cajaRoutes);
+apiRouter.use('/reportes', reportesRoutes);
 apiRouter.use('/configuracion', configuracionRoutes);
 apiRouter.use('/cocina', cocinaRoutes);
 apiRouter.use('/categorias', categoriasRoutes); 
