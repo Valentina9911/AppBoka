@@ -8,6 +8,7 @@ import { CierreCajaView } from './pages/Caja/CierreCajaView';
 import { RolesPermisosView } from './pages/Admin/RolesPermisosView';
 import { InventarioView } from './pages/Inventario/InventarioView';
 import { EmpleadosView } from './pages/Empleados/EmpleadosView';
+import { ReportesView } from './pages/Reportes/ReportesView';
 import { ClientesView } from './pages/Clientes/ClientesView';
 import { ConfiguracionView } from './pages/Admin/ConfiguracionView';
 import { CocinaView } from './pages/Cocina/CocinaView';
@@ -30,6 +31,7 @@ function App() {
           <Route path="/roles" element={<RolesPermisosView />} />
           <Route path="/inventario" element={<InventarioView />} />
           <Route path="/empleados" element={<EmpleadosView />} />
+          <Route path="/reportes" element={<ReportesView />} />
           <Route path="/clientes" element={<ClientesView />} />
           <Route path="/configuracion" element={<ConfiguracionView />} />
           <Route path="/cocina" element={<CocinaView />} />
