@@ -1,5 +1,6 @@
-<img width="1567" height="101" alt="image" src="https://github.com/user-attachments/assets/15446064-6c46-4e16-a8f4-d964c48e5f81" /># BOKA · Sistema de gestión operativa para restaurantes
+# BOKA · Sistema de gestión operativa para restaurantes
 Enlace: https://boka-pos.vercel.app/empleados
+<img width="1892" height="982" alt="image" src="https://github.com/user-attachments/assets/8148d3ab-3bc8-4c48-8095-99fd9df7d233" />
 
 BOKA es un sistema web de punto de venta (POS) y gestión de mesas desarrollado para la heladería-restaurante **Manjar de Reyes** (Gachancipá, Cundinamarca). Reemplaza las comandas de papel y las hojas de cálculo por un flujo digital que conecta a meseros, cocina y caja dentro de la red local del establecimiento.
 
