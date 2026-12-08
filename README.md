@@ -108,7 +108,7 @@ AppBoka/
 │       ├── components/           # ventanas modales reutilizables
 │       ├── store/                # estado de sesión y del POS (Zustand)
 │       └── services/api.ts       # cliente HTTP con el token
-├── database/migrations/          # 002_… a 012_… (SQL)
+├── database/migrations/          # 002_… a 013_… (SQL)
 └── docs/                         # prototipo de la Actividad 4 (GitHub Pages)
 ```
 
@@ -282,8 +282,9 @@ Errores comunes: `401` sin sesión o token vencido, `403` sin permiso, `409` reg
 | `009_cocina` · `010_historial` | Permisos de operación por rol |
 | `011_permisos_cocina_catalogo` | Permisos `cocina:ver`, `cocina:actualizar` y `catalogo:editar` |
 | `012_reportes` | Permiso `reportes:ventas` |
+| `013_zona_horaria` | Hora de Colombia en la base de datos |
 
-> **Nunca edites una migración ya aplicada.** Para cambiar la base de datos, crea un archivo nuevo con el siguiente número (`013_descripcion.sql`).
+> **Nunca edites una migración ya aplicada.** Para cambiar la base de datos, crea un archivo nuevo con el siguiente número (`014_descripcion.sql`).
 
 ## Buenas prácticas aplicadas
 
@@ -306,6 +307,22 @@ Errores comunes: `401` sin sesión o token vencido, `403` sin permiso, `409` reg
 - [ ] Instalación en Manjar de Reyes, manual de usuario y capacitación del personal
 
 Fuera del alcance del MVP: facturación electrónica DIAN, integración con datáfonos o bancos, inventario avanzado y múltiples sedes.
+
+## Publicación en internet (demostración)
+
+Se usa [Neon](https://neon.com) para PostgreSQL y [Vercel](https://vercel.com) (plan Hobby, solo uso no comercial) para la API y la interfaz. La impresión térmica solo funciona en la instalación local.
+
+1. Crear un proyecto en Neon y copiar la cadena de conexión **directa** (sin `-pooler`).
+2. Desde `Backend`, crear las tablas y cambiar la contraseña inicial:
+
+   ```powershell
+   $env:DATABASE_URL = "cadena_directa_de_neon"
+   npm run migrate
+   npm run clave -- admin_demo
+   ```
+
+3. En Vercel, importar el repositorio con **Root Directory** `Backend` y las variables `DATABASE_URL` (cadena con `-pooler`), `JWT_SECRET` (texto largo y aleatorio), `JWT_EXPIRES_IN=8h` y `NODE_ENV=production`.
+4. Importar de nuevo el repositorio con **Root Directory** `Frontend` y la variable `VITE_API_URL` con la dirección de la API terminada en `/api`.
 
 ## Documentación
 

@@ -7,7 +7,8 @@
         "dev": "tsx watch src/server.ts",
         "build": "tsc",
         "start": "node dist/server.js",
-        "migrate": "node scripts/migrar.cjs"
+        "migrate": "node scripts/migrar.cjs",
+        "clave": "node scripts/cambiar-clave.cjs"
     },
     "dependencies": {
         "bcryptjs": "^2.4.3",
