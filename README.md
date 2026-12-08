@@ -332,7 +332,6 @@ Se usa [Neon](https://neon.com) para PostgreSQL y [Vercel](https://vercel.com) (
 |---|---|
 | [Actividad 2 · Formulación del proyecto](documentacion/Actividad2_Formulacion_del_proyecto.pdf) | Problema, alcance, criterios de aceptación, EDT, riesgos, cronograma y presupuesto |
 | [Actividad 4 · Diseño del prototipo](documentacion/Actividad4_Diseno_del_prototipo.pdf) | Historias de usuario, Figma, User Flow y prototipo funcional |
-| [Documento final del proyecto](documentacion/Documento_Final_BOKA.pdf) | Implementación en TypeScript, manual técnico, pruebas y hallazgos |
 
 Los documentos en PDF se encuentran en la carpeta `documentacion/`.
 
