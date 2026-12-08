@@ -3,7 +3,8 @@ import { ReportesService } from './reportes.service';
 
 export class ReportesController {
   static async dashboard(req: Request, res: Response): Promise<void> {
-    const hoy = new Date().toISOString().split('T')[0];
+    // Fecha de Colombia: toISOString() usa UTC y adelanta un día después de las 7 p. m.
+    const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date());
     const fechaInicio = (req.query.inicio as string) || hoy;
     const fechaFin = (req.query.fin as string) || hoy;
 
