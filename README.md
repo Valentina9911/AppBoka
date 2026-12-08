@@ -108,7 +108,7 @@ AppBoka/
 │       ├── components/           # ventanas modales reutilizables
 │       ├── store/                # estado de sesión y del POS (Zustand)
 │       └── services/api.ts       # cliente HTTP con el token
-├── database/migrations/          # 002_… a 011_… (SQL)
+├── database/migrations/          # 002_… a 012_… (SQL)
 └── docs/                         # prototipo de la Actividad 4 (GitHub Pages)
 ```
 
@@ -281,8 +281,9 @@ Errores comunes: `401` sin sesión o token vencido, `403` sin permiso, `409` reg
 | `008_operacion` | Mesas, cuentas, ítems, ventas, pagos, auditoría y vista `vw_mesas_estado` |
 | `009_cocina` · `010_historial` | Permisos de operación por rol |
 | `011_permisos_cocina_catalogo` | Permisos `cocina:ver`, `cocina:actualizar` y `catalogo:editar` |
+| `012_reportes` | Permiso `reportes:ventas` |
 
-> **Nunca edites una migración ya aplicada.** Para cambiar la base de datos, crea un archivo nuevo con el siguiente número (`012_descripcion.sql`).
+> **Nunca edites una migración ya aplicada.** Para cambiar la base de datos, crea un archivo nuevo con el siguiente número (`013_descripcion.sql`).
 
 ## Buenas prácticas aplicadas
 
