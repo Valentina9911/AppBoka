@@ -17,6 +17,11 @@ import cocinaRoutes from './modules/cocina/cocina.routes'; // Añade esto arriba
 import categoriasRoutes from './modules/categorias/categorias.routes';
 import modificadoresRoutes from './modules/modificadores/modificadores.routes';
 
+// En producción no se permite el secreto de ejemplo: está publicado en el repositorio.
+if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) {
+  throw new Error('Falta la variable de entorno JWT_SECRET');
+}
+
 const app = express();
 
 app.use(cors());

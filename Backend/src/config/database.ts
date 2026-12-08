@@ -4,15 +4,22 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
+// En la nube se usa DATABASE_URL (incluye SSL); en local, las variables DB_*.
+const conexion = process.env.DATABASE_URL
+  ? { connectionString: process.env.DATABASE_URL }
+  : {
+      host: process.env.DB_HOST || 'localhost',
+      port: parseInt(process.env.DB_PORT || '5432'),
+      database: process.env.DB_NAME || 'pos_restaurantes',
+      user: process.env.DB_USER || 'postgres',
+      password: process.env.DB_PASSWORD || '',
+    };
+
 const pool = new Pool({
-  host: process.env.DB_HOST || 'localhost',
-  port: parseInt(process.env.DB_PORT || '5432'),
-  database: process.env.DB_NAME || 'pos_restaurantes',
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || '',
-  max: 20,                    // Máximo de conexiones simultáneas
+  ...conexion,
+  max: process.env.DATABASE_URL ? 5 : 20, // Máximo de conexiones simultáneas
   idleTimeoutMillis: 30000,   // Cerrar conexiones inactivas después de 30s
-  connectionTimeoutMillis: 5000, // Timeout de conexión de 5s
+  connectionTimeoutMillis: 10000, // Una base en la nube puede tardar en despertar
 });
 
 pool.on('error', (err: Error) => {

@@ -11,11 +11,7 @@ async function migrate() {
     console.log('No hay migraciones: la base inicial no crea tablas de negocio.');
     return;
   }
-  const pool = new Pool({
-    host: process.env.DB_HOST || 'localhost', port: Number(process.env.DB_PORT || 5432),
-    database: process.env.DB_NAME || 'boka_demo', user: process.env.DB_USER || 'postgres',
-    password: process.env.DB_PASSWORD || '', connectionTimeoutMillis: 5000,
-  });
+  const pool = new Pool(require('./conexion.cjs'));
   let client;
   let locked = false;
   try {
